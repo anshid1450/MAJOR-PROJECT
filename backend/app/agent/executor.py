@@ -6,7 +6,13 @@ from typing import Dict, Any, List, Optional
 from sqlalchemy.orm import Session
 
 from backend.app.core.config import settings
-from backend.app.core.safety import resolve_and_verify_hostname, async_resolve_and_verify_hostname
+from backend.app.core.safety import (
+    resolve_and_verify_hostname,
+    async_resolve_and_verify_hostname,
+    async_verify_website_active,
+    WebsiteNotFoundError,
+    TargetSafetyError
+)
 from backend.app.core.network import safe_fetch
 from backend.app.models import Assessment, CheckResult, Finding, AuditLog
 from backend.app.agent.planner import plan_assessment
@@ -85,20 +91,29 @@ async def execute_assessment_task(assessment_id: str, db_factory):
         })
 
         try:
-            resolved_ips = resolve_and_verify_hostname(hostname, allow_local=allow_local)
-            assessment.ip_address = resolved_ips[0] if resolved_ips else "Unknown"
+            # Actively verify the domain exists in DNS and hosts a live, reachable website
+            _, _, primary_ip = await async_verify_website_active(
+                target_url=target_url,
+                hostname=hostname,
+                port=target_port,
+                allow_local=allow_local
+            )
+            assessment.ip_address = primary_ip
             db.commit()
 
             # Record initial audit entry
             db.add(AuditLog(
                 assessment_id=assessment_id,
                 event_type="SCOPE_VALIDATED",
-                message=f"Target {hostname} resolved to {assessment.ip_address}. Scope check PASSED. Active tests approved: {active_approved}."
+                message=f"Target {hostname} resolved to {assessment.ip_address} and verified active. Scope check PASSED. Active tests approved: {active_approved}."
             ))
             db.commit()
         except Exception as e:
             assessment.status = "failed"
             assessment.error_message = str(e)
+            assessment.posture_score = None
+            assessment.score_rating = "Assessment Incomplete"
+            assessment.ai_summary = f"Assessment aborted: {str(e)}"
             assessment.end_time = datetime.utcnow()
             db.commit()
             await broadcast_event(assessment_id, "error", {"error": str(e)})

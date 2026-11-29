@@ -13,7 +13,12 @@ from backend.app.schemas import (
     DashboardStatsSchema, CheckResultSchema, FindingSchema
 )
 from backend.app.core.config import settings
-from backend.app.core.safety import normalize_and_validate_url, TargetSafetyError
+from backend.app.core.safety import (
+    normalize_and_validate_url,
+    TargetSafetyError,
+    WebsiteNotFoundError,
+    async_verify_website_active
+)
 from backend.app.agent.registry import APPROVED_CHECKS
 from backend.app.agent.executor import (
     execute_assessment_task, get_assessment_queue, remove_assessment_queue, cancel_assessment
@@ -37,10 +42,17 @@ async def create_assessment(req: AssessmentCreateRequest, db: Session = Depends(
 
     try:
         normalized_url, hostname, port = normalize_and_validate_url(req.url)
+        # Actively verify the domain exists in DNS and hosts a reachable website BEFORE creating the assessment
+        _, _, resolved_ip = await async_verify_website_active(
+            target_url=normalized_url,
+            hostname=hostname,
+            port=port,
+            allow_local=req.allow_local_scope
+        )
     except TargetSafetyError as e:
         raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
-        raise HTTPException(status_code=400, detail=f"Invalid URL: {str(e)}")
+        raise HTTPException(status_code=400, detail=f"No website found with this name: {str(e)}")
 
     valid_profiles = ["quick", "standard", "extended", "vulnerability_full"]
     profile = req.profile.lower() if req.profile.lower() in valid_profiles else "standard"
@@ -48,6 +60,7 @@ async def create_assessment(req: AssessmentCreateRequest, db: Session = Depends(
     assessment = Assessment(
         target_url=normalized_url,
         hostname=hostname,
+        ip_address=resolved_ip,
         profile=profile,
         authorized=True,
         active_tests_approved=req.active_tests_approved,

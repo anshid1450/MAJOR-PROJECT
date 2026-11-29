@@ -72,7 +72,8 @@ export const NewAssessment: React.FC<NewAssessmentProps> = ({
   };
 
   const parsedHostname = getParsedDomain();
-  const isValidTarget = parsedHostname && parsedHostname.length > 3 && !isLocalhost;
+  const hasDot = parsedHostname ? parsedHostname.includes('.') : false;
+  const isValidTarget = parsedHostname && parsedHostname.length > 3 && hasDot && !isLocalhost;
 
   // Total registered checks per profile (sourced from agent/registry.py)
   const TOTAL_CHECKS = 25;
@@ -159,6 +160,11 @@ export const NewAssessment: React.FC<NewAssessmentProps> = ({
       return;
     }
 
+    if (!hasDot && !isLocalhost) {
+      setError('No website found with this name. A valid website address must include a domain extension (e.g., example.com).');
+      return;
+    }
+
     if (isLocalhost) {
       setError('Localhost and private subnets (RFC 1918) are blocked by default SSRF safety guardrails. Please enter a public domain or sample testbed.');
       return;
@@ -178,7 +184,7 @@ export const NewAssessment: React.FC<NewAssessmentProps> = ({
       });
       onStartLiveScan(res.id, cleanInput);
     } catch (err: any) {
-      setError(err.message || 'Failed to start assessment');
+      setError(err.message || 'No website found with this name. Please verify the domain and ensure it is an active website.');
       setLoading(false);
     }
   };

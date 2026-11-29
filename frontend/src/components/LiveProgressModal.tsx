@@ -358,12 +358,20 @@ export const LiveProgressModal: React.FC<LiveProgressModalProps> = ({
           )}
 
           {hasError && (
-            <div className="p-4 rounded-xl bg-rose-950/40 border border-rose-500/40 text-rose-300 text-xs flex items-center gap-2.5">
-              <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
-              <div>
-                <span className="font-bold">Scan Halted: </span>
-                <span>{hasError}</span>
+            <div className="p-4 rounded-xl bg-rose-950/50 border border-rose-500/50 text-rose-300 text-xs flex items-center justify-between gap-3 shadow-lg shadow-rose-950/50">
+              <div className="flex items-center gap-3">
+                <AlertTriangle className="w-5 h-5 text-rose-400 shrink-0" />
+                <div>
+                  <span className="font-bold text-rose-200 block text-xs">No Website Found with this Name</span>
+                  <span className="text-rose-300/90 text-[11px]">{hasError}</span>
+                </div>
               </div>
+              <button
+                onClick={onClose}
+                className="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs shrink-0 cursor-pointer transition shadow-md"
+              >
+                Close
+              </button>
             </div>
           )}
         </div>
@@ -371,12 +379,15 @@ export const LiveProgressModal: React.FC<LiveProgressModalProps> = ({
         {/* Footer Controls */}
         <div className="p-4 border-t border-slate-800 bg-slate-950/90 flex items-center justify-between">
           {hasError ? (
-            <button
-              onClick={onClose}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition cursor-pointer"
-            >
-              Close
-            </button>
+            <div className="w-full flex items-center justify-between">
+              <span className="text-xs text-rose-400 font-medium">Scan closed: Target is not an active website.</span>
+              <button
+                onClick={onClose}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition cursor-pointer border border-slate-700"
+              >
+                Close Window
+              </button>
+            </div>
           ) : !isCompleted ? (
             <button
               onClick={handleCancel}

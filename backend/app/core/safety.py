@@ -8,6 +8,10 @@ class TargetSafetyError(Exception):
     """Raised when a target URL violates safety policies (SSRF, invalid scheme, credentials, etc.)"""
     pass
 
+class WebsiteNotFoundError(TargetSafetyError):
+    """Raised when target domain does not exist, has no DNS records, or is not an active website."""
+    pass
+
 def normalize_and_validate_url(raw_url: str) -> Tuple[str, str, int]:
     """
     Validates and normalizes target URL.
@@ -160,5 +164,136 @@ def resolve_and_verify_hostname(hostname: str, allow_local: bool = False) -> Lis
 async def async_resolve_and_verify_hostname(hostname: str, allow_local: bool = False) -> List[str]:
     """Non-blocking asynchronous wrapper around resolve_and_verify_hostname."""
     return await asyncio.to_thread(resolve_and_verify_hostname, hostname, allow_local)
+
+
+KNOWN_PARKING_DOMAINS = (
+    "hugedomains.com", "godaddy.com", "sedo.com", "dan.com",
+    "afternic.com", "bodis.com", "parkingcrew.net", "domainmarket.com",
+    "namecheap.com", "buydomains.com", "parklogic.com"
+)
+
+PARKING_KEYWORDS = (
+    "buy this domain", "domain is for sale", "this domain is parked",
+    "domain parked by", "hugedomains", "domain has expired",
+    "is parked free", "inquire about this domain"
+)
+
+
+async def async_verify_website_active(
+    target_url: str,
+    hostname: str,
+    port: int,
+    allow_local: bool = False
+) -> Tuple[bool, str, str]:
+    """
+    Verifies that the target domain exists in DNS, adheres to SSRF safety boundaries,
+    and is hosting an active, reachable website (not NXDOMAIN, dead host, or parked placeholder).
+    Returns (True, message, resolved_ip).
+    Raises WebsiteNotFoundError or TargetSafetyError on failure.
+    """
+    clean_host = hostname.strip().lower()
+
+    # 1. Hostname format validation
+    if not allow_local and not settings.ALLOW_LOCAL_TARGETS:
+        if clean_host in ("localhost", "127.0.0.1", "::1"):
+            raise TargetSafetyError("Localhost is blocked by default SSRF safety guardrails.")
+        if "." not in clean_host:
+            raise WebsiteNotFoundError(f"No website found with name '{clean_host}'. A valid domain must include an extension like .com or .org.")
+        parts = clean_host.split(".")
+        tld = parts[-1]
+        is_ip = False
+        try:
+            ipaddress.ip_address(clean_host)
+            is_ip = True
+        except ValueError:
+            pass
+        if not is_ip and (len(tld) < 2 or not tld.isalpha()):
+            raise WebsiteNotFoundError(f"No website found with name '{clean_host}'. Invalid domain extension.")
+
+    # 2. DNS Resolution & SSRF Boundary Check
+    try:
+        addr_info = await asyncio.to_thread(
+            socket.getaddrinfo, clean_host, port, socket.AF_UNSPEC, socket.SOCK_STREAM
+        )
+    except (socket.gaierror, socket.herror) as e:
+        raise WebsiteNotFoundError(f"No website found with name '{clean_host}'. The domain does not exist in DNS.")
+    except Exception as e:
+        raise WebsiteNotFoundError(f"No website found with name '{clean_host}': {str(e)}")
+
+    if not addr_info:
+        raise WebsiteNotFoundError(f"No website found with name '{clean_host}'. No IP addresses resolved.")
+
+    resolved_ips = []
+    for family, _, _, _, sockaddr in addr_info:
+        ip_addr = sockaddr[0]
+        if ip_addr not in resolved_ips:
+            resolved_ips.append(ip_addr)
+
+    for ip in resolved_ips:
+        if is_ip_prohibited(ip, allow_local=allow_local):
+            raise TargetSafetyError(
+                f"Target resolved to restricted/private IP address ({ip}). "
+                f"SSRF defense guardrails blocked this scan."
+            )
+
+    primary_ip = resolved_ips[0]
+
+    # 3. HTTP / HTTPS Active Service Reachability Probe
+    import httpx
+    parsed = urlparse(target_url)
+    primary_scheme = parsed.scheme if parsed.scheme in ("http", "https") else "https"
+    schemes_to_probe = [primary_scheme]
+    secondary_scheme = "http" if primary_scheme == "https" else "https"
+    schemes_to_probe.append(secondary_scheme)
+
+    reachable = False
+    final_resp = None
+
+    for scheme in schemes_to_probe:
+        probe_port = port if (scheme == parsed.scheme) else (443 if scheme == "https" else 80)
+        probe_url = f"{scheme}://{clean_host}"
+        if (scheme == "https" and probe_port != 443) or (scheme == "http" and probe_port != 80):
+            probe_url += f":{probe_port}"
+        probe_url += "/"
+
+        try:
+            async with httpx.AsyncClient(
+                verify=False,
+                follow_redirects=True,
+                timeout=httpx.Timeout(connect=3.5, read=4.0, write=4.0, pool=3.0)
+            ) as client:
+                resp = await client.get(
+                    probe_url,
+                    headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"}
+                )
+                reachable = True
+                final_resp = resp
+                break
+        except (httpx.ConnectError, httpx.ConnectTimeout, httpx.NetworkError):
+            continue
+        except Exception:
+            continue
+
+    if not reachable or final_resp is None:
+        raise WebsiteNotFoundError(
+            f"No website found with name '{clean_host}'. The server is not reachable or is not hosting a website."
+        )
+
+    # 4. Parked Domain & Placeholder Redirect Detection
+    final_url_str = str(final_resp.url).lower()
+    for park in KNOWN_PARKING_DOMAINS:
+        if park in final_url_str and park not in clean_host:
+            raise WebsiteNotFoundError(
+                f"No website found with name '{clean_host}'. The domain is parked or inactive ({park})."
+            )
+
+    body_lower = final_resp.text[:4000].lower() if final_resp.text else ""
+    if any(kw in body_lower for kw in PARKING_KEYWORDS) and any(park in body_lower or park in final_url_str for park in KNOWN_PARKING_DOMAINS):
+        raise WebsiteNotFoundError(
+            f"No website found with name '{clean_host}'. The domain is parked with no active website."
+        )
+
+    return True, "Website verified and reachable", primary_ip
+
 
 

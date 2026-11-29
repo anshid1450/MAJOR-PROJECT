@@ -223,6 +223,25 @@ Executive Summary: ${data.ai_summary || 'N/A'}`;
         </div>
       </div>
 
+      {/* Failed Assessment Alert */}
+      {data.status === 'failed' && (
+        <div className="p-5 rounded-2xl bg-rose-950/40 border border-rose-500/50 text-rose-300 text-xs flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <AlertTriangle className="w-6 h-6 text-rose-400 shrink-0" />
+            <div>
+              <h3 className="font-bold text-sm text-rose-200">Assessment Incomplete: No Active Website Found</h3>
+              <p className="text-rose-300/90 text-xs mt-0.5">{data.error_message || 'The specified target could not be reached or has no active website.'}</p>
+            </div>
+          </div>
+          <button
+            onClick={onBack}
+            className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs shrink-0 cursor-pointer transition border border-slate-700"
+          >
+            Back
+          </button>
+        </div>
+      )}
+
       {/* Target Meta & Scorecard Banner */}
       <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="space-y-3">

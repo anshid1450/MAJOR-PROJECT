@@ -1,0 +1,243 @@
+TOTAL PARAGRAPHS: 467
+TOTAL TABLES: 8
+
+[P1] (Normal): VISVESVARAYA TECHNOLOGICAL UNIVERSITY BELAGAVI, KARNATAKA – 590018
+[P6] (Normal): PROJECT REPORT ON
+[P8] (Normal): “TITLE OF THE PROJECT”
+[P18] (Normal): UNDER THE GUIDANCE OF
+[P19] (Normal): GUIDE NAME
+[P20] (Normal): Designation, Department name
+[P21] (Normal): In the partial fulfillment for the award of the degree of
+[P22] (Body Text): BACHELOR OF ENGINEERING IN
+[P23] (Body Text): INFORMATION SCIENCE AND ENGINEERING
+[P24] (Normal): YENEPOYA INSTITUTE OF TECHNOLOGY
+[P25] (Normal): N.H.13, Thodar, Vidyanagar, Moodbidri, Mangalore, 
+Karnataka – 574225
+[P26] (Normal): 2026- 2027
+[P29] (Normal): YENEPOYA INSTITUTE OF TECHNOLOGY
+[P30] (Normal): N.H.13, Thodar, Vidyanagar, Moodbidri, Mangalore, Karnataka-574225
+[P31] (Normal): (Affiliated to Visvesvaraya Technological University)
+[P32] (Normal): DEPARTMENT OF INFORMATION SCIENCE & ENGINEERING
+[P34] (Normal): CERTIFICATE
+[P36] (Normal): Certified that the Project Work entitled “TITLE OF THE PROJECT” was carried by Mr./Ms. STUDENT NAME(USN), Mr./Ms. STUDENT NAME(USN), Mr./Mr/STUDENT NAME(USN), and Mr./Mrs.STUDENT NAME(USN), bonafied students of Yenepoya Institute of Technology in partial fulfillment for the award of Bachelor of Engineering in Information Science & Engineering of the Visvesvaraya Technological University, Belagavi during the year 2026-2027. It is certified that all corrections/suggestions indicated for Internal Assessment have been incorporated in the report deposited in the departmental library. The project report has been approved as it satisfies the academic requirements in respect of project work prescribed for the said degree.
+[P46] (Normal): Name of the Examiners
+[P47] (Normal): 1.
+[P49] (Normal): 2.
+[P50] (Heading 6): External Viva
+[P53] (Normal): Signature with date
+[P60] (Heading 4): DECLARATION
+[P62] (Body Text): We declare that this project report titled “TTILE OF THE PROJECT” submitted in partial fulfillment of the degree of B.E in Information Science & Engineering is a record of original work carried out by me under the supervision of  Name of the Guide. It has not formed the basis for the award of any other degree, in this or any other Institution or University. In keeping with the ethical practice in reporting scientific information, due acknowledgements have been made wherever the findings of others have been cited.
+[P69] (Heading 4): ACKNOWLEDGEMENT
+[P71] (Body Text): The successful completion of any work would be incomplete without a mention of the people who made it possible, whose constant guidance and encouragement served as a beacon light and crowned
+[P72] (Normal): our efforts with success. We owe our gratitude to many people who helped and supported us during our Major Project “TITLE OF THE PROJECT”.
+[P74] (Body Text): Our deepest thanks to our guide Name of the Guide, Assistant Professor, Dept. of ISE, Yenepoya Institute of Technology, for his/her constant support and encouragement and for providing us with the necessary advice and help. We are highly indebted to him/her for taking a keen interest in our work, monitoring and providing guidance throughout the course.
+[P76] (Body Text): We extend our sincere thanks to our Project Coordinator, Dr. Rameesa K, Assistant Professor, Dept. of ISE, Yenepoya Institute of Technology, for her timely guidance, support, and encouragement throughout the project.
+[P78] (Body Text): We sincerely express our gratitude to Prof. Deeksha K R, Assistant Professor and Head, Dept. of ISE, Yenepoya Institute of Technology, for her constant support and guidance.
+[P80] (Body Text): We take this opportunity to express our deep sense of gratitude to Dr. Abdul Kareem, Principal, Yenepoya Institute of Technology, and also the Management and Trustees of the Islamic Academy of Education for their constant support.
+[P82] (Body Text): We also thank our faculty members who were ready with a positive comment to help us all the time, whether it was an off-hand comment to encourage me or a constructive piece of criticism.
+[P84] (Body Text): At last but not least, We want to thank our classmates and friends who appreciated our work and motivated us.
+[P93] (Heading 4): ABSTRACT
+[P141] (Normal): III
+[P145] (Heading 4): TABLE OF CONTENTS
+[P150] (Heading 4): LIST OF FIGURES
+[P151] (Heading 4): (must include Code with GUI Interface, architecture design, Use Case diagram, Data Flow Design, Class Diagram, flow chart of the system, flowchart per module, Sequence Diagram with other figures)
+[P155] (Heading 4): LIST OF TABLES
+[P168] (Normal): ABBREVIATIONS/ NOTATIONS/ NOMENCLATURE (IF ANY)
+[P190] (Normal): CHAPTER 1
+[P192] (Heading 3): INTRODUCTION
+[P195] (Normal): CHAPTER 1
+[P196] (Heading 4): INTRODUCTION
+[P197] (Body Text): content must be more than one page
+[P198] (Body Text): Citations must be added in the order
+[P219] (Normal): CHAPTER 2
+[P221] (Heading 3): LITERATURE SURVEY
+[P222] (Normal): CHAPTER 2
+[P224] (Heading 4): LITERATURE SURVEY
+[P226] (Body Text): content must be more than one page
+[P227] (Body Text): Citations must be added in the order
+[P245] (Normal): CHAPTER 3
+[P247] (Heading 3): SYSTEM REQUIREMENT ANALYSIS AND SPECIFICATION
+[P248] (Normal): CHAPTER 3
+[P250] (Heading 4): SYSTEM REQUIREMENT ANALYSIS AND SPECIFICATION
+[P251] (Heading 6): Functional Requirements
+[P256] (Body Text): Citations must be added if required
+[P260] (Heading 6): Non-Functional Requirements
+[P279] (Normal): CHAPTER 4
+[P281] (Heading 4): SYSTEM ANALYSIS
+[P285] (Normal): CHAPTER 4
+[P286] (Heading 4): SYSTEM ANALYSIS
+[P307] (Normal): CHAPTER 5
+[P309] (Heading 3): SYSTEM DESIGN
+[P310] (Normal): CHAPTER 5
+[P312] (Heading 4): SYSTEM DESIGN
+[P347] (Normal): CHAPTER 6
+[P349] (Heading 3): SYSTEM IMPLEMENTATION
+[P351] (Normal): CHAPTER 6
+[P353] (Heading 4): SYSTEM IMPLEMENTATION
+[P374] (Normal): CHAPTER 7
+[P376] (Heading 3): SOFTWARE TESTING
+[P378] (Normal): CHAPTER 7
+[P379] (Heading 4): SOFTWARE TESTING
+[P399] (Normal): CHAPTER 8
+[P401] (Heading 3): RESULT
+[P403] (Normal): CHAPTER 8
+[P405] (Heading 4): RESULT
+[P407] (Normal): (screenshots must be added)
+[P426] (Normal): CHAPTER 9
+[P427] (Heading 3): CONCLUSION AND FUTURE WORK
+[P429] (Normal): CHAPTER 9
+[P431] (Heading 4): CONCLUSION AND FUTURE WORK
+[P433] (Heading 6): Conclusion
+[P436] (Heading 6): Future Scope
+[P438] (Normal): REFERENCES
+[P439] (List Paragraph): Format is as follows:
+[P440] (List Paragraph): K. Sreenivasa Rao, Ayesha Shaik, N. Dineshsairamreddy, H. Anusha and A. Guru Rajesh, “IoT-Based Smart Shopping Cart Using RFID Technology,” Journal of Emerging Technologies and Innovative Research, Vol. 11, Issue 3, March 2024.
+[P443] (List Paragraph): Add Appendices (if any)  in next page
+[P444] (List Paragraph): Attach the certificate of publication in the next page and Non-paper materials (if any) (CDs etc).
+[P445] (List Paragraph): You can add more number of pages in each chapter.
+[P446] (List Paragraph): Whatever is mentioned in red color, all that instructions
+
+--- TABLES ---
+
+[TABLE 0] Rows: 4, Cols: 2
+  Row 0: NAME 1 | USN
+  Row 1: NAME 2 | USN
+  Row 2: NAME 3 | USN
+  Row 3: NAME 4 | USN
+
+[TABLE 1] Rows: 4, Cols: 3
+  Row 0: .................................. | .................................. | ..................................
+  Row 1: NAME OF GUIDE | Prof. DEEKSHA K R | Dr. ABDUL KAREEM
+  Row 2: Project Guide | Head of the Department | Principal
+  Row 3: Dept. of ISE, YIT | Dept. of ISE, YIT | YIT
+
+[TABLE 2] Rows: 5, Cols: 2
+  Row 0: Name | 
+  Row 1: 1. Student Name(USN) | 1. Student Name(USN)
+  Row 2: 2.  Student Name(USN) | 2.  Student Name(USN)
+  Row 3: 3.  Student Name(USN) | 3.  Student Name(USN)
+  Row 4: 4 Student Name(USN) | 4 Student Name(USN)
+
+[TABLE 3] Rows: 4, Cols: 2
+  Row 0: STUDENT NAME | USN
+  Row 1: STUDENT NAME | USN
+  Row 2: STUDENT NAME | USN
+  Row 3: STUDENT NAME | USN
+
+[TABLE 4] Rows: 21, Cols: 3
+  Row 0: CHAPTER NO. | TITLE | PAGE NO.
+  Row 1:  | DECLARATION | I
+  Row 2:  | ACKNOWLEDGEMENT | II
+  Row 3:  | ABSTRACT | III
+  Row 4:  | TABLE OF CONTENTS | 
+  Row 5:  | LIST OF FIGURES | IV
+  Row 6:  | LIST OF TABLES | V
+  Row 7: 1 | INTRODUCTION | 10-12
+  Row 8: 2 | LITERATURE SURVEY | 13-14
+  Row 9: 3 | SYSTEM REQUIREMENT ANALYSIS AND SPECIFICATION 3.1	Functional Requirements | 15-21  15-16
+  Row 10:  | 3.1.1 | 15
+  Row 11:  | 3.1.2 | 15
+  Row 12:  | 3.1.3 | 16
+  Row 13:  | 3.1.4 | 16
+  Row 14:  | (you can add more sub headings, if required) | 
+  Row 15:  | 3.2	Non-Functional Requirements | 16
+  Row 16:  | 3.3	Hardware Requirements | 17-20
+  Row 17:  | 3.3.1 | 17
+  Row 18:  | 3.3.2 | 17
+  Row 19:  | 3.3.4 | 18
+  Row 20:  |  | 18
+
+[TABLE 5] Rows: 56, Cols: 3
+  Row 0:  | 3.3.6 | 19
+  Row 1:  | 3.3.7 | 19
+  Row 2:  | 3.3.9 (you can add more sub headings, if required) | 20
+  Row 3:  | 3.4    Software Requirements | 20-21
+  Row 4:  | 3.4.1 | 20
+  Row 5:  | 3.4.2 | 21
+  Row 6:  | (you can add more sub headings, if required) | 21
+  Row 7: 4 | SYSTEM ANALYSIS | 22-23
+  Row 8:  | 4.1    Existing System | 23
+  Row 9:  | 4.1.1 | 23
+  Row 10:  | 4.1.2 | 23
+  Row 11:  | 4.1.3 | 23
+  Row 12:  | (you can add more sub headings, if required) | 
+  Row 13:  | 4.2    Proposed System | 30
+  Row 14:  | 4.2.1 | 23
+  Row 15:  | 4.2.2 | 23
+  Row 16:  | 4.2.3 | 23
+  Row 17:  | (you can add more sub headings, if required) | 
+  Row 18: 5 | SYSTEM DESIGN | 24
+  Row 19:  | 5.1    Architecture Design | 24
+  Row 20:  | 5.2    Use Case Diagram | 25-26
+  Row 21:  | 5.3    Data Flow Diagram | 26
+  Row 22:  | 5.4    Class Diagram | 26
+  Row 23:  | 5.5    Flow Chart | 27-30
+  Row 24:  | 5.5.1 | 28
+  Row 25:  | 5.5.2 | 29
+  Row 26:  | 5.5.3 | 30
+  Row 27:  | (you can add more sub headings, if required) | 
+  Row 28:  | 5.6   Sequence Diagram | 31
+  Row 29: 6 | SYSTEM IMPLEMENTATION | 32-45
+  Row 30:  | 6.1 | 32
+  Row 31:  | 6.2 | 32-33
+  Row 32:  | 6.3 | 33
+  Row 33:  | 6.4 | 34
+  Row 34:  | 6.5 | 34
+  Row 35:  | 6.6 | 35-45
+  Row 36: 7 | SOFTWARE TESTING | 46-48
+  Row 37:  | 7.1    Unit Testing | 46
+  Row 38:  | 7.2    Integration Testing | 46
+  Row 39:  | 7.3    System Testing | 46
+  Row 40:  | 7.4    Acceptance Testing | 46
+  Row 41:  | 7.5    Regression Testing | 46
+  Row 42:  | 7.6    Performance Testing | 47
+  Row 43:  | 7.7    Security Testing | 47
+  Row 44:  | 7.8    Software Testing for the Model | 47-48
+  Row 45: 8 | RESULTS | 49-52
+  Row 46: 9 | CONCLUSION AND FUTURE WORK | 53-53
+  Row 47:  | 9.1    Conclusion | 53
+  Row 48:  | 9.2    Future Scope | 53-54
+  Row 49:  | 9.2.1 | 53
+  Row 50:  | 9.2.2 | 54
+  Row 51:  | 9.2.3 | 54
+  Row 52:  | 9.2.4 | 54
+  Row 53:  | 9.2.5 | 54
+  Row 54:  | 9.2.6 | 54
+  Row 55:  | REFERENCES | 55-56
+
+[TABLE 6] Rows: 29, Cols: 3
+  Row 0: FIGURE NO. | TITLE | PAGE NO.
+  Row 1: 3.1 |  | 17
+  Row 2:  |  | 
+  Row 3:  |  | 
+  Row 4:  |  | 
+  Row 5:  |  | 
+  Row 6:  |  | 
+  Row 7:  |  | 
+  Row 8:  |  | 
+  Row 9:  |  | 
+  Row 10:  |  | 
+  Row 11:  |  | 
+  Row 12:  |  | 
+  Row 13:  |  | 
+  Row 14:  |  | 
+  Row 15:  |  | 
+  Row 16:  |  | 
+  Row 17:  |  | 
+  Row 18:  |  | 
+  Row 19:  |  | 
+  Row 20:  |  | 
+  Row 21:  |  | 
+  Row 22:  |  | 
+  Row 23:  |  | 
+  Row 24:  |  | 
+  Row 25:  |  | 
+  Row 26:  |  | 
+  Row 27:  |  | 
+  Row 28:  |  | 
+
+[TABLE 7] Rows: 4, Cols: 3
+  Row 0: TABLE NO. | TITLE | PAGE NO.
+  Row 1: 7.1 | Unit testing for sample data | 47
+  Row 2:  |  | 
+  Row 3:  |  | 
